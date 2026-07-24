@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ */
+/* Design tokens — Bulvar Flowers                                      */
+/* Exposed to Tailwind v4 via @theme so utilities like `bg-cream`,     */
+/* `text-forest`, `font-heading` are generated automatically.          */
+/* ------------------------------------------------------------------ */
+@theme {
+  --color-cream: #fbf8eb;
+  --color-cream-dark: #f5f1df;
+  --color-forest: #47613f;
+  --color-sage-soft: #6b7c60;
+  --color-sage: #6fa36a;
+  --color-sage-muted: #8ca07e;
+  --color-sage-bright: #8cbe88;
+  --color-sage-light: #a9cfa3;
+  --color-sand: #dfd8be;
+  --color-sand-line: #cfdcc4;
+  --color-ivory: #f0eedc;
+  --color-swatch: #ebe5cc;
+
+  /* Fonts — wired to next/font CSS variables set on <html> */
+  --font-heading: var(--font-cormorant), ui-serif, Georgia, serif;
+  --font-body: var(--font-alegreya), ui-sans-serif, system-ui, sans-serif;
+
+  /* Fluid type scale */
+  --text-hero: clamp(2.2rem, 6vw, 4rem);
+  --text-hero--line-height: 1.06;
+  --text-section: clamp(1.85rem, 3.6vw, 2.5rem);
+  --text-section--line-height: 1.1;
+  --text-quote: clamp(1.5rem, 3vw, 2rem);
+  --text-quote--line-height: 1.4;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-forest);
+  font-family: var(--font-body);
+}
+
+::selection {
+  background: #d8e8d2;
+}
+
+/* Consistent, visible keyboard focus ring across interactive elements */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--color-sage);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Respect reduced-motion for the anchor smooth-scroll */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
